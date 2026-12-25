@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JIASON · 4-in-1 Styler</title><link rel="icon" href="brand.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#382427;--muted:#735c60;--wine:#871e30;--edge:#59263329;--paper:#fffaf7c9;--pad:clamp(24px,5vw,104px);--side:clamp(260px,23vw,378px)}
+body{margin:0;color:var(--ink);background:#f7ede8;font:15px/1.4 'Segoe UI',Arial,sans-serif}
+main{position:relative;min-height:610px;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 72% 29%,#fffefd 4%,#fcf3ef 45%,transparent 74%),linear-gradient(125deg,#fffdf9,#f6e6e2 69%,#ead1ca)}
+header,footer,.flex,button,.row{display:flex;align-items:center}
+header,footer{position:absolute;left:var(--pad);right:var(--pad);z-index:2;justify-content:space-between}
+header{height:11%;top:0;border-bottom:1px solid var(--edge)}
+header img{width:clamp(108px,10vw,175px)}
+.flex{gap:18px}
+small{font-size:10px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+header small{border-left:1px solid var(--edge);padding:3px 0 3px 20px}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0;gap:10px;justify-content:center;transition:background .2s,color .2s}
+button:hover{color:var(--wine);background:#ffffff98}
+button:focus-visible,input:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+button svg,.hint svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.round{border:1px solid var(--edge);border-radius:50%;height:44px;width:44px;background:var(--paper);flex:none}
+#auto{font-size:14px;background:none}
+#auto i{width:35px;height:20px;border-radius:20px;background:#bba7a5;padding:3px}
+#auto i:after{content:'';display:block;width:14px;height:14px;background:white;border-radius:50%;transition:transform .22s}
+#auto[aria-pressed=true] i{background:var(--wine)}
+#auto[aria-pressed=true] i:after{transform:translateX(15px)}
+aside{position:absolute;left:var(--pad);width:var(--side);top:48%;transform:translateY(-50%);z-index:1}
+h1{font:normal clamp(40px,3.86vw,68px)/1.12 Georgia,serif;letter-spacing:-.052em;margin:0 0 3.2vh}
+aside small{display:block;margin:0 0 10px;color:var(--wine)}
+.modes{display:grid;gap:4px}
+.row{width:100%;height:clamp(46px,6.9vh,72px);justify-content:start;border-bottom:1px solid var(--edge);gap:15px;font-weight:500;font-size:clamp(15px,1.2vw,21px);padding:0 14px;border-radius:6px}
+.row svg{width:26px;height:26px;stroke-width:1.4}
+.row span{margin-left:auto;font-size:12px;opacity:.76;font-variant-numeric:tabular-nums}
+.row[aria-pressed=true],.aux button[aria-pressed=true],.play{background:var(--wine);color:white}
+.aux{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.aux button{flex-direction:column;background:var(--paper);border:1px solid var(--edge);border-radius:10px;gap:5px;height:clamp(60px,8.3vh,86px);font-size:13px}
+.aux button:hover,.round:hover{background:white}
+.aux button[aria-pressed=true]:hover,.play:hover{background:#661627;color:white}
+#stage{position:absolute;left:calc(var(--side) + var(--pad));right:0;top:11%;bottom:13%;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{width:100%;height:100%;display:block;position:relative}
+#shadow{position:absolute;bottom:3%;width:57%;height:8%;left:22%;background:radial-gradient(ellipse,#74392c29,transparent 67%);filter:blur(6px);pointer-events:none}
+#load{position:absolute;inset:40% 10% auto;text-align:center;font:22px Georgia}
+#view{position:absolute;right:var(--pad);top:49%;transform:translateY(-50%);display:grid;gap:8px}
+.hint{position:absolute;bottom:15%;left:calc(var(--pad) + var(--side) + 3vw);font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;pointer-events:none}
+#tag{position:absolute;bottom:15%;right:var(--pad);font-size:11px;color:var(--muted)}
+footer{bottom:0;height:13%;gap:20px;border-top:1px solid var(--edge);background:transparent}
+.play{width:50px;height:50px;border:none}
+#state{width:calc(var(--side) - 30px)}
+#state strong{display:block;font-weight:600}
+#note{font-size:13px;color:var(--muted)}
+input{width:100%;flex:1;min-width:12px;appearance:none;background:linear-gradient(to right,var(--wine) var(--p,0%),#dbc6c4 var(--p,0%));height:4px;cursor:pointer;border-radius:3px}
+input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--wine)}
+output{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+#reset{font-size:14px;padding:10px}
+@media(max-height:690px) and (min-width:761px){main{min-height:420px}h1{font-size:34px;margin-bottom:10px}.row{height:6.5vh;min-height:31px}.aux button{height:53px}aside small{margin-bottom:4px}.round{width:36px;height:36px}.hint{display:none}}
+@media(max-width:760px){
+:root{--pad:5vw}main{min-height:630px}
+header{height:8.5%}header small,.hint,#reset span,.row span,aside small{display:none}
+header img{width:95px}.flex{gap:12px}#auto{font-size:12px;gap:6px}
+#stage{left:0;top:8.5%;bottom:38%}#view{top:34%;right:10px;gap:5px}.round{width:36px;height:36px}
+aside{width:90vw;top:auto;bottom:13.5%;transform:none}
+h1{font-size:clamp(26px,4vh,34px);margin:0 0 1.2vh}
+.modes{grid-template-columns:repeat(4,1fr);gap:3px}
+.row{height:8vh;min-height:49px;flex-direction:column;justify-content:center;padding:0;gap:4px;font-size:clamp(11px,2.8vw,14px);border:1px solid var(--edge)}
+.row svg{width:21px;height:21px}
+.aux{margin-top:6px;gap:4px}
+.aux button{flex-direction:row;height:5.6vh;min-height:34px;font-size:12px;gap:5px;border-radius:6px}
+.aux svg{height:17px;width:17px}
+#tag{bottom:34.3%;font-size:10px}
+footer{height:12%;gap:8px;display:grid;grid-template-columns:auto 1fr auto auto;grid-template-rows:1fr 24px;padding-top:3px}
+#state{width:auto;line-height:1.16;font-size:14px}#note{font-size:11px}#reset{padding:4px}output{font-size:11px}input{grid-row:2;grid-column:1/-1;align-self:start}
+}
+.focus aside,.focus .hint,.focus #tag{display:none}
+.focus #stage{inset:0 0 12%}
+.focus header{border:0}
+.focus header img,.focus header small{visibility:hidden}
+@media(max-width:760px){#stage{mask-image:linear-gradient(black 90%,transparent)}}
+</style></head>
+<body><main>
+<header><div class="flex"><img src="brand.svg" alt="JIASON"><small>Product explorer</small></div>
+<div class="flex"><button id="auto" aria-pressed="false">Auto-rotate<i></i></button><button id="full" class="round" title="Fullscreen" aria-label="Fullscreen"></button></div></header>
+<div id="stage"><div id="shadow"></div><div id="load" role="status">Loading the styler…</div></div>
+<aside><h1>4-in-1 Styler</h1><small>Styling modes</small><div class="modes"></div>
+<small style="margin-top:3vh">Explore the design</small><div class="aux"></div></aside>
+<div id="view"><button id="plus" title="Zoom in" aria-label="Zoom in" class="round"></button><button id="minus" title="Zoom out" aria-label="Zoom out" class="round"></button><button id="fit" title="Show cable and plug" aria-label="Show cable and plug" class="round"></button></div>
+<div class="hint">Drag to rotate &nbsp; · &nbsp; Scroll to zoom</div><div id="tag">Concept prototype</div>
+<footer><button class="round play" id="play" aria-label="Play"></button><div id="state" aria-live="polite"><strong>Overview</strong><div id="note">Play the four styling modes</div></div>
+<input type="range" min="0" max="1" step=".001" value="0" aria-label="Animation position" id="seek"><output></output>
+<button id="reset" aria-label="Reset"><span>Reset</span></button></footer>
+</main><script src="app.js"></script></body></html>
